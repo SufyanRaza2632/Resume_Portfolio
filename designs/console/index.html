@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Sufyan Raza, Embedded Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A1626; --win: #0F1E33; --bar: #16294A; --text: #D9E1EA; --dim: #7E8DA3;
+    --amber: #F2B544; --cyan: #7FD1C7; --pink: #F28B82; --line: #23395E;
+    --mono: "IBM Plex Mono", ui-monospace, monospace; --sans: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans);
+    background-image: radial-gradient(ellipse at 50% -20%, #1B3358 0%, transparent 60%); }
+  a { color: var(--cyan); text-underline-offset: .2em; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .win { max-width: 980px; margin: 32px auto 48px; background: var(--win); border: 1px solid var(--line); border-radius: 10px; overflow: clip; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  @media (max-width: 700px) { .win { margin: 0; border-radius: 0; border-inline: 0; } }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 9px 16px; background: var(--bar); border-bottom: 1px solid var(--line); font: 500 13px var(--mono); color: var(--dim); }
+  .bar .dots { display: flex; gap: 6px; } .bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: #2C4470; display: block; }
+  .bar .ttl { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lang button { background: none; border: 1px solid transparent; color: var(--dim); font: 500 12.5px var(--mono); padding: 2px 7px; border-radius: 4px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { color: var(--amber); border-color: var(--amber); }
+  .screen { padding: clamp(16px, 4vw, 36px); }
+
+  .boot { font: 14px/1.7 var(--mono); white-space: pre-wrap; word-break: break-word; min-height: 25.5em; }
+  .boot .ln { display: block; }
+  .boot .ln.hide { visibility: hidden; }
+  .boot .ts { color: var(--dim); } .boot .ok { color: var(--cyan); } .boot .hl { color: var(--amber); } .boot .dim { color: var(--dim); }
+  .boot .big { display: block; font: 600 clamp(1.7rem, 5.4vw, 3.1rem)/1.1 var(--mono); color: var(--text); margin: 14px 0 6px; white-space: normal; letter-spacing: -.01em; }
+  .cursor { display: inline-block; width: .6em; height: 1.1em; background: var(--amber); vertical-align: -0.2em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+  .menu { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 22px 0 6px; font: 500 14px var(--mono); }
+  .menu a { text-decoration: none; color: var(--text); border: 1px solid var(--line); padding: 6px 11px; border-radius: 6px; background: #0C1A2D; }
+  .menu a:hover { border-color: var(--cyan); color: var(--cyan); }
+  .menu a span { color: var(--amber); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .btn { font: 600 14px var(--mono); padding: 9px 16px; border-radius: 6px; text-decoration: none; border: 1px solid var(--amber); color: var(--amber); }
+  .btn.solid { background: var(--amber); color: var(--bg); }
+  .btn:hover { filter: brightness(1.1); }
+
+  section { margin-top: 56px; }
+  .cmd { font: 500 14.5px var(--mono); color: var(--dim); margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
+  .cmd b { color: var(--cyan); font-weight: 500; } .cmd i { color: var(--text); font-style: normal; }
+  h2 { font: 600 1.4rem var(--mono); margin: 0 0 16px; color: var(--amber); }
+  .about { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 26px; align-items: start; }
+  .about img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+  .about p { margin: 0 0 12px; max-width: 64ch; }
+  @media (max-width: 600px) { .about { grid-template-columns: 1fr; } .about img { width: 120px; } }
+
+  .job { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 4px 22px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .job:first-of-type { border-top: 0; padding-top: 0; }
+  .job .d { font: 13.5px var(--mono); color: var(--dim); padding-top: 3px; }
+  .job h3 { margin: 0; font: 600 1.05rem var(--sans); } .job h3 span { color: var(--dim); font-weight: 400; }
+  ul.pts { list-style: none; margin: 8px 0 0; padding: 0; max-width: 70ch; }
+  ul.pts li { padding-left: 1.4em; position: relative; margin: 5px 0; }
+  ul.pts li::before { content: ">"; position: absolute; left: 0; color: var(--amber); font-family: var(--mono); }
+  @media (max-width: 600px) { .job { grid-template-columns: 1fr; } }
+
+  details.proj { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; background: #0C1A2D; }
+  details.proj summary { cursor: pointer; list-style: none; padding: 13px 16px; display: grid; grid-template-columns: 2.2em 1fr; gap: 4px 6px; }
+  details.proj summary::-webkit-details-marker { display: none; }
+  details.proj summary .x { font: 600 14px var(--mono); color: var(--amber); }
+  details.proj summary .x::before { content: "[+]"; } details.proj[open] summary .x::before { content: "[-]"; }
+  details.proj summary strong { font-weight: 600; } details.proj summary small { grid-column: 2; color: var(--dim); font: 13px var(--mono); }
+  details.proj summary p { grid-column: 2; margin: 2px 0 0; color: var(--text); opacity: .85; }
+  .pbody { padding: 0 16px 16px calc(16px + 2.2em + 6px); }
+  .tags { font: 13px var(--mono); color: var(--cyan); margin-top: 10px; }
+  .video { aspect-ratio: 16/9; margin-top: 12px; border-radius: 6px; overflow: hidden; background: #000; max-width: 600px; }
+  .video iframe { width: 100%; height: 100%; border: 0; }
+  @media (max-width: 600px) { .pbody { padding-left: 16px; } }
+
+  .ls { font: 14px/1.6 var(--mono); display: grid; grid-template-columns: 1fr 1fr; gap: 2px 28px; margin-top: 18px; }
+  .ls a { text-decoration: none; } .ls a:hover { text-decoration: underline; }
+  .ls div { padding: 6px 0; } .ls p { margin: 0; font: 14px/1.5 var(--sans); color: var(--dim); }
+  @media (max-width: 640px) { .ls { grid-template-columns: 1fr; } }
+
+  .mods { font: 14px/1.6 var(--mono); width: 100%; border-collapse: collapse; }
+  .mods th { text-align: left; color: var(--dim); font-weight: 500; padding: 4px 16px 8px 0; border-bottom: 1px solid var(--line); }
+  .mods td { padding: 8px 16px 8px 0; vertical-align: top; border-bottom: 1px solid #172B4A; }
+  .mods td:first-child { color: var(--amber); white-space: nowrap; }
+  .mods td:last-child { font-family: var(--sans); font-size: 15px; }
+  @media (max-width: 600px) { .mods td:first-child { white-space: normal; } }
+
+  .edu { padding: 10px 0; } .edu h3 { margin: 0; font: 600 1.05rem var(--sans); } .edu p { margin: 2px 0; color: var(--dim); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; margin-top: 18px; }
+  .cols h3 { font: 500 14px var(--mono); color: var(--cyan); margin: 14px 0 6px; }
+  .cols ul { margin: 0; padding: 0; list-style: none; } .cols li { padding: 4px 0; border-bottom: 1px solid #172B4A; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+
+  .mail { font: 600 clamp(1.2rem, 4vw, 2.1rem) var(--mono); color: var(--amber); overflow-wrap: anywhere; }
+  .foot { margin-top: 48px; padding-top: 12px; border-top: 1px dashed var(--line); font: 13px var(--mono); color: var(--dim); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="ttl">minicom · ttyUSB0 · 115200 8N1</span>
+    <span class="lang" role="group" aria-label="Language"><button data-lang="en">LANG=en</button><button data-lang="de">LANG=de</button></span>
+  </div>
+  <main class="screen" id="root"></main>
+</div>
+<script src="../../js/content.js"></script>
+<script src="../shared.js"></script>
+<script>
+const L = {
+  boot: {
+    en: [
+      ["dim", "U-Boot 2026.12 (Dec 13 2026)"],
+      ["", "DRAM:  5+ years of C/C++ ... ok"],
+      ["", "Loading sufyan.elf from mmc0 ... done"],
+      ["dim", "## Starting application at 0x08000000 ..."],
+      ["big", "Muhammad Sufyan Raza"],
+      ["k", "[    0.000] msr: embedded software developer, Ingolstadt"],
+      ["k", "[    0.014] aurix: FLC firmware on 1,000+ vehicles ... ok"],
+      ["k", "[    0.027] can0: J1939 diagnostics migrated to UDS ... ok"],
+      ["k", "[    0.041] can1: CAN FD, 4× throughput, -30% bus load ... ok"],
+      ["k", "[    0.058] rtos: bare metal, FreeRTOS, Zephyr, Nucleus ... ok"],
+      ["k", "[    0.072] test: CAPL SIL + BeagleBone HIL ... ok"],
+      ["okl", "[  OK  ] Reached target: open to embedded and firmware roles"]
+    ],
+    de: [
+      ["dim", "U-Boot 2026.12 (13. Dez. 2026)"],
+      ["", "DRAM:  über 5 Jahre C/C++ ... ok"],
+      ["", "Lade sufyan.elf von mmc0 ... fertig"],
+      ["dim", "## Starte Anwendung bei 0x08000000 ..."],
+      ["big", "Muhammad Sufyan Raza"],
+      ["k", "[    0.000] msr: Embedded-Softwareentwickler, Ingolstadt"],
+      ["k", "[    0.014] aurix: FLC-Firmware in über 1.000 Fahrzeugen ... ok"],
+      ["k", "[    0.027] can0: J1939-Diagnose auf UDS migriert ... ok"],
+      ["k", "[    0.041] can1: CAN FD, 4-facher Durchsatz, -30 % Buslast ... ok"],
+      ["k", "[    0.058] rtos: Bare Metal, FreeRTOS, Zephyr, Nucleus ... ok"],
+      ["k", "[    0.072] test: CAPL-SIL + BeagleBone-HIL ... ok"],
+      ["okl", "[  OK  ] Ziel erreicht: offen für Embedded- und Firmware-Stellen"]
+    ]
+  },
+  login: { en: "msr login: ", de: "msr login: " },
+  cmds: {
+    about: ["cat", "about.txt"], experience: ["ls -l", "experience/"], projects: ["./projects", "--list"],
+    skills: ["lsmod", "skills"], education: ["cat", "education.txt"], contact: ["mail", "sufyan"]
+  },
+  head: { mod: { en: "Module", de: "Modul" }, used: { en: "Used by", de: "Verwendet von" } },
+  earlier: { en: "ls ~/hackaday/   # student builds", de: "ls ~/hackaday/   # Studienprojekte" },
+  foot: { en: "logout", de: "abmelden" }
+};
+
+let timers = [];
+window.render = function () {
+  const { C, t, T, esc } = P;
+  timers.forEach(clearTimeout); timers = [];
+  const prompt = (k) => `<p class="cmd"><b>sufyan@ingolstadt</b>:~$ <i>${L.cmds[k][0]} ${esc(L.cmds[k][1])}</i></p>`;
+
+  const boot = L.boot[P.lang].map(([cls, s]) => {
+    if (cls === "big") return `<span class="ln big">${esc(s)}</span>`;
+    if (cls === "k") { const m = s.match(/^(\[\s*[\d.]+\])(.*?)( \.\.\. ok)?$/); return `<span class="ln"><span class="ts">${m[1]}</span>${esc(m[2])}${m[3] ? `<span class="ok">${m[3]}</span>` : ""}</span>`; }
+    if (cls === "okl") return `<span class="ln">[<span class="ok">  OK  </span>]<span class="hl">${esc(s.slice(8))}</span></span>`;
+    return `<span class="ln ${cls}">${esc(s)}</span>`;
+  }).join("") + `<span class="ln">${L.login[P.lang]}<span class="cursor"></span></span>`;
+
+  const menu = Object.keys(L.cmds).filter((k) => k !== "contact" || true).map((k) =>
+    `<a href="#${k}"><span>$</span> ${L.cmds[k][0]} ${esc(L.cmds[k][1])}</a>`).join("");
+
+  const jobs = C.experience.map((j) => `<div class="job">
+      <div class="d">${T(j.dates)}</div>
+      <div><h3>${T(j.role)} <span>@ ${esc(j.company)}, ${esc(j.place)}</span></h3>
+      ${j.context ? `<p style="margin:6px 0 0;max-width:70ch">${T(j.context)}</p>` : ""}
+      <ul class="pts">${j.points.map((p) => `<li>${T(p)}</li>`).join("")}</ul></div></div>`).join("");
+
+  const projs = C.featured.map((p) => `<details class="proj">
+      <summary><span class="x" aria-hidden="true"></span><strong>${T(p.title)}</strong><small>${T(p.platform)}</small><p>${T(p.summary)}</p></summary>
+      <div class="pbody"><ul class="pts">${p.details.map((d) => `<li>${T(d)}</li>`).join("")}</ul>
+      <div class="tags">${p.tags.map(esc).join("  ")}</div>
+      ${p.video ? `<div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${p.video}" title="${T(C.ui.watchVideo)}" allowfullscreen></iframe></div>` : ""}
+      </div></details>`).join("");
+
+  const builds = C.builds.map((b) => `<div><a href="${b.url}" target="_blank" rel="noopener">${T(b.title)}/</a><p>${T(b.text)}</p></div>`).join("");
+
+  const mods = C.skills.map((s) => `<tr><td>${T(s.group).toLowerCase().replace(/\s+/g, "_")}</td><td>${T(s.items)}</td></tr>`).join("");
+
+  document.getElementById("root").innerHTML = `
+    <div class="boot" id="boot" aria-label="${esc(C.meta.name)}, ${T(C.ui.role)}">${boot}</div>
+    <nav class="menu" aria-label="Sections">${menu}</nav>
+    <div class="cta"><a class="btn solid" href="mailto:${C.meta.email}">${T(C.ui.emailMe)}</a><a class="btn" href="${C.meta.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a></div>
+
+    <section id="about">${prompt("about")}
+      <div class="about"><img src="../../assets/sufyan.jpg" alt="Portrait of Muhammad Sufyan Raza" width="480" height="617">
+      <div>${C.about.map((p) => `<p>${T(p)}</p>`).join("")}</div></div>
+    </section>
+
+    <section id="experience">${prompt("experience")}${jobs}</section>
+
+    <section id="projects">${prompt("projects")}${projs}
+      <p class="cmd" style="margin-top:30px"><b>sufyan@ingolstadt</b>:~$ <i>${esc(L.earlier[P.lang])}</i></p>
+      <div class="ls">${builds}</div>
+    </section>
+
+    <section id="skills">${prompt("skills")}
+      <table class="mods"><thead><tr><th>${T(L.head.mod)}</th><th>${T(L.head.used)}</th></tr></thead><tbody>${mods}</tbody></table>
+    </section>
+
+    <section id="education">${prompt("education")}
+      ${C.education.map((e) => `<div class="edu"><h3>${T(e.degree)}</h3><p>${T(e.school)} · ${T(e.dates)}</p></div>`).join("")}
+      <div class="cols">
+        <div><h3># ${T(C.ui.certifications)}</h3><ul>${C.certifications.map((c) => `<li>${T(c)}</li>`).join("")}</ul></div>
+        <div><h3># ${T(C.ui.languages)}</h3><ul>${C.languages.map((l) => `<li>${T(l.name)}: ${T(l.level)}</li>`).join("")}</ul>
+        <h3># ${T(C.ui.activities)}</h3><ul>${C.activities.map((a) => `<li>${T(a)}</li>`).join("")}</ul></div>
+      </div>
+    </section>
+
+    <section id="contact">${prompt("contact")}
+      <p style="max-width:60ch">${T(C.contact.text)}</p>
+      <a class="mail" href="mailto:${C.meta.email}">${esc(C.meta.email)}</a>
+      <p style="margin-top:14px;font-family:var(--mono);font-size:14px"><a href="${C.meta.links.linkedin}" target="_blank" rel="noopener">linkedin</a> · <a href="${C.meta.links.hackaday}" target="_blank" rel="noopener">hackaday</a> · <a href="${C.meta.links.youtube}" target="_blank" rel="noopener">youtube</a> · <span style="color:var(--dim)">${T(C.meta.location)}</span></p>
+    </section>
+    <div class="foot"><span>© 2026 Muhammad Sufyan Raza</span><span>sufyan@ingolstadt:~$ ${T(L.foot)}</span></div>`;
+
+  // Boot log appears line by line on first load only
+  if (P.first && !P.reduced) {
+    const lines = [...document.querySelectorAll("#boot .ln")];
+    lines.forEach((l) => l.classList.add("hide"));
+    lines.forEach((l, i) => timers.push(setTimeout(() => l.classList.remove("hide"), 140 + i * (i < 4 ? 160 : 110))));
+  }
+};
+</script>
+</body>
+</html>

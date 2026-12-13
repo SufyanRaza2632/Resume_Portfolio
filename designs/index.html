@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a design: Sufyan's portfolio</title>
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: #EEF0F2; color: #1A1F24; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.8rem; margin: 0 0 6px; }
+  .lead { color: #555E66; margin: 0 0 30px; max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #D9DDE1; display: flex; flex-direction: column; }
+  .card img { display: block; width: 100%; height: auto; aspect-ratio: 683/450; object-fit: cover; border-bottom: 1px solid #E3E6E9; }
+  .card .b { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card h2 { font-size: 1.15rem; margin: 0; }
+  .card h2 span { color: #8A939B; font-weight: 500; margin-right: 6px; }
+  .card p { margin: 0; color: #444C54; }
+  .card .links { margin-top: auto; padding-top: 10px; display: flex; gap: 16px; }
+  .card a { color: #0D6EAA; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Five designs, same content</h1>
+  <p class="lead">Every version uses the same text from <code>js/content.js</code> and has the EN/DE switch. Open each one, scroll all the way down, and try it on your phone too. Tell me the number you like, or mix parts (e.g. "the hero of 3 with the layout of 1").</p>
+  <div class="grid">
+    <article class="card"><a href="../index.html"><img src="thumbs/analyzer.jpg" alt="Design 1 preview"></a><div class="b">
+      <h2><span>1</span>Logic analyzer</h2>
+      <p>Light, calm and professional. A logic-analyzer capture decodes "Hi, I'm Sufyan" on the UART line. Projects open in a pop-up window.</p>
+      <div class="links"><a href="../index.html">Open</a><a href="../index.html?lang=de">Deutsch</a></div></div></article>
+
+    <article class="card"><a href="datasheet/index.html"><img src="thumbs/datasheet.jpg" alt="Design 2 preview"></a><div class="b">
+      <h2><span>2</span>Datasheet</h2>
+      <p>Styled as a chip datasheet: you are part "MSR-26", your skills are the pin names, experience is the revision history, skills are the electrical characteristics.</p>
+      <div class="links"><a href="datasheet/index.html">Open</a><a href="datasheet/index.html?lang=de">Deutsch</a></div></div></article>
+
+    <article class="card"><a href="console/index.html"><img src="thumbs/console.jpg" alt="Design 3 preview"></a><div class="b">
+      <h2><span>3</span>Boot console</h2>
+      <p>Dark terminal look. The page boots like a microcontroller, with a U-Boot and kernel log of your achievements; each section is a shell command.</p>
+      <div class="links"><a href="console/index.html">Open</a><a href="console/index.html?lang=de">Deutsch</a></div></div></article>
+
+    <article class="card"><a href="pcb/index.html"><img src="thumbs/pcb.jpg" alt="Design 4 preview"></a><div class="b">
+      <h2><span>4</span>Circuit board</h2>
+      <p>Purple solder mask and gold pads. Your name is the main chip, your photo is a camera module, and the connectors J1–J6 are the menu, with signals flowing along the traces.</p>
+      <div class="links"><a href="pcb/index.html">Open</a><a href="pcb/index.html?lang=de">Deutsch</a></div></div></article>
+
+    <article class="card"><a href="notebook/index.html"><img src="thumbs/notebook.jpg" alt="Design 5 preview"></a><div class="b">
+      <h2><span>5</span>Lab notebook</h2>
+      <p>Warm and personal: graph paper, a taped photo, a hand-drawn block diagram that sketches itself, and handwritten notes in the margin.</p>
+      <div class="links"><a href="notebook/index.html">Open</a><a href="notebook/index.html?lang=de">Deutsch</a></div></div></article>
+  </div>
+</div>
+</body>
+</html>

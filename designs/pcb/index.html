@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Sufyan Raza, Embedded Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #24123A; --mask: #3B1F5C; --mask2: #4A2A70; --silk: #F4F1F8; --dim: #BBA9D3;
+    --gold: #E0B04A; --copper: #6B3F8F; --line: #5A3B80;
+    --head: "Chakra Petch", sans-serif; --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--deep); color: var(--silk); font: 17px/1.6 var(--body); }
+  a { color: var(--gold); text-underline-offset: .2em; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font: 600 15px var(--head); }
+  .lang { display: flex; gap: 6px; }
+  .lang button { font: 600 13px var(--head); background: transparent; color: var(--dim); border: 1.5px solid var(--line); border-radius: 50%; width: 38px; height: 38px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--deep); }
+
+  /* the board */
+  .board svg { display: block; width: 100%; height: auto; }
+  .board .outline { fill: var(--mask); stroke: #2E1749; stroke-width: 3; }
+  .board .trace { fill: none; stroke: var(--copper); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .board .trace.thin { stroke-width: 3; }
+  .board .flow { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 14 520; opacity: .9; }
+  .board .pad { fill: var(--gold); }
+  .board .via { fill: var(--gold); } .board .viahole { fill: var(--deep); }
+  .board .hole { fill: var(--deep); stroke: var(--gold); stroke-width: 6; }
+  .board .silk { fill: none; stroke: var(--silk); stroke-width: 2; }
+  .board .silktxt { fill: var(--silk); font-family: var(--head); font-weight: 600; }
+  .board .ic { fill: #17101F; }
+  .board a .conn { transition: fill .15s; }
+  .board a:hover .conn, .board a:focus .conn { fill: #F3CB6E; }
+  .board a:focus { outline: none; }
+  .board a:focus-visible .silk { stroke: var(--gold); stroke-width: 3; }
+  @media (prefers-reduced-motion: reduce) { .board .flow { display: none; } }
+
+  .hero-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: end; margin: 28px 0 0; }
+  .hero-text p { max-width: 60ch; margin: 0; font-size: 1.15rem; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { font: 600 15px var(--head); text-decoration: none; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--gold); color: var(--gold); }
+  .btn.solid { background: var(--gold); color: var(--deep); }
+  .btn:hover { filter: brightness(1.08); }
+  .mnav { display: none; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .mnav a { font: 600 14px var(--head); text-decoration: none; padding: 5px 12px; border: 1.5px solid var(--line); border-radius: 999px; color: var(--silk); }
+  @media (max-width: 720px) { .hero-text { grid-template-columns: 1fr; } .mnav { display: flex; } }
+
+  section { padding: 80px 0 0; }
+  h2 { font: 700 clamp(1.6rem, 3.5vw, 2.2rem)/1.1 var(--head); margin: 0 0 26px; display: flex; align-items: center; gap: 14px; }
+  h2 .ref { font-size: .62em; color: var(--deep); background: var(--gold); padding: 3px 9px 2px; border-radius: 4px; }
+
+  /* courtyard corners: silkscreen L-marks around a component */
+  .court { position: relative; padding: 22px 24px; }
+  .court::before, .court::after { content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid var(--silk); opacity: .8; }
+  .court::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .court::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 40px; align-items: start; }
+  .about p { margin: 0 0 14px; max-width: 64ch; } .about p:first-child { font-size: 1.2rem; }
+  .about figure { margin: 0; } .about img { border-radius: 6px; width: 100%; height: auto; display: block; }
+  .about figcaption { font: 600 13px var(--head); color: var(--dim); margin-top: 8px; }
+  @media (max-width: 720px) { .about { grid-template-columns: 1fr; } .about figure { width: 160px; } }
+
+  .tl { position: relative; padding-left: 34px; }
+  .tl::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 4px; border-radius: 2px; background: var(--copper); }
+  .job { position: relative; margin-bottom: 36px; }
+  .job::before { content: ""; position: absolute; left: -32px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 6px var(--gold), inset 0 0 0 20px var(--deep); }
+  .job .d { font: 600 14px var(--head); color: var(--gold); }
+  .job h3 { margin: 2px 0 0; font: 700 1.3rem var(--head); }
+  .job .co { color: var(--dim); }
+  .job ul { margin: 10px 0 0; padding-left: 20px; max-width: 72ch; } .job li { margin: 5px 0; } .job li::marker { color: var(--gold); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .proj { background: var(--mask); border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .proj .refd { font: 700 13px var(--head); color: var(--gold); }
+  .proj h3 { margin: 0; font: 700 1.25rem/1.25 var(--head); }
+  .proj .plat { color: var(--dim); font-size: 15px; }
+  .proj .tags { font: 600 13px var(--head); color: var(--dim); }
+  .proj details summary { cursor: pointer; font: 600 15px var(--head); color: var(--gold); margin-top: 4px; }
+  .proj details ul { padding-left: 20px; margin: 10px 0 0; } .proj details li { margin: 5px 0; }
+  .video { aspect-ratio: 16/9; margin-top: 12px; border-radius: 6px; overflow: hidden; background: #000; }
+  .video iframe { width: 100%; height: 100%; border: 0; }
+
+  .builds { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .builds li { border: 1.5px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .builds a { font: 700 15.5px var(--head); text-decoration: none; color: var(--silk); }
+  .builds a:hover { color: var(--gold); }
+  .builds p { margin: 4px 0 0; color: var(--dim); font-size: 15px; }
+  @media (max-width: 900px) { .builds { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { .builds { grid-template-columns: 1fr; } }
+
+  table.bom { width: 100%; border-collapse: collapse; background: var(--mask); border-radius: 10px; overflow: hidden; }
+  .bom th { text-align: left; font: 700 14px var(--head); color: var(--deep); background: var(--gold); padding: 9px 16px; }
+  .bom td { padding: 11px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  .bom td.r { font: 700 14px var(--head); color: var(--gold); white-space: nowrap; width: 3.5em; }
+  .bom td.g { font-weight: 700; white-space: nowrap; }
+  @media (max-width: 640px) { .bom td.g { white-space: normal; } .bom td.r { display: none; } .bom th:first-child { display: none; } }
+
+  .edu { display: grid; gap: 16px; }
+  .edu .court h3 { margin: 0; font: 700 1.2rem var(--head); } .edu .court p { margin: 2px 0 0; color: var(--dim); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-top: 30px; }
+  .cols h3 { font: 700 1.05rem var(--head); color: var(--gold); margin: 0 0 8px; }
+  .cols ul { margin: 0 0 22px; padding-left: 20px; } .cols li { margin: 4px 0; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+
+  .contact { padding-bottom: 80px; }
+  .mail { font: 700 clamp(1.4rem, 4.2vw, 2.6rem) var(--head); overflow-wrap: anywhere; }
+  footer { border-top: 1.5px solid var(--line); padding: 18px 0; color: var(--dim); font: 500 14px var(--head); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span>M. Sufyan Raza</span>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+  </header>
+</div>
+<main id="root"></main>
+<script src="../../js/content.js"></script>
+<script src="../shared.js"></script>
+<script>
+const L = {
+  refs: { about: "J1", experience: "J2", projects: "J3", skills: "J4", education: "J5", contact: "J6" },
+  boardLabel: { en: "Rev A · Ingolstadt", de: "Rev A · Ingolstadt" },
+  cam: { en: "CAM1 · the developer", de: "CAM1 · der Entwickler" },
+  bom: { ref: { en: "Ref", de: "Ref" }, grp: { en: "Group", de: "Gruppe" }, val: { en: "Value", de: "Wert" } },
+  earlier: { en: "Earlier boards from my student years, documented on Hackaday.", de: "Frühere Platinen aus dem Studium, dokumentiert auf Hackaday." },
+  details: { en: "Show the schematic notes", de: "Schaltplan-Notizen anzeigen" }
+};
+
+function board() {
+  const { C, T } = P;
+  const nav = ["about", "experience", "projects", "skills", "education", "contact"];
+  // connector positions along the right and bottom edges
+  const conns = [
+    [880, 84], [880, 204], [880, 324], [880, 444],
+    [560, 488], [700, 488]
+  ];
+  const ic = { x: 330, y: 150, w: 250, h: 210 };
+  let s = `<svg viewBox="0 0 1000 540" role="img" aria-label="Circuit board with connectors linking to the page sections">
+    <rect class="outline" x="6" y="6" width="988" height="528" rx="28"/>`;
+  [[44, 44], [956, 44], [44, 496], [956, 496]].forEach(([x, y]) => { s += `<circle class="hole" cx="${x}" cy="${y}" r="13"/>`; });
+
+  // traces from IC to connectors
+  const paths = [
+    `M${ic.x + ic.w},${ic.y + 30} H760 L820,${conns[0][1]} H${conns[0][0] - 30}`,
+    `M${ic.x + ic.w},${ic.y + 80} H780 L835,${conns[1][1]} H${conns[1][0] - 30}`,
+    `M${ic.x + ic.w},${ic.y + 130} H760 L820,${conns[2][1]} H${conns[2][0] - 30}`,
+    `M${ic.x + ic.w},${ic.y + 180} H740 L800,${conns[3][1]} H${conns[3][0] - 30}`,
+    `M${ic.x + 170},${ic.y + ic.h} V430 L560,${conns[4][1] - 40}`,
+    `M${ic.x + 220},${ic.y + ic.h} V410 L700,${conns[5][1] - 70} V${conns[5][1] - 40}`
+  ];
+  // extra decorative traces to the camera module and decoupling caps
+  const deco = [
+    `M${ic.x},${ic.y + 60} H270 L240,200 H200`, `M${ic.x},${ic.y + 110} H260 L230,280 H200`,
+    `M${ic.x},${ic.y + 160} H280 L250,360 H200`, `M${ic.x + 60},${ic.y} V110 L420,80 H520`, `M${ic.x + 140},${ic.y} V100`
+  ];
+  paths.forEach((d) => { s += `<path class="trace" d="${d}"/>`; });
+  deco.forEach((d) => { s += `<path class="trace thin" d="${d}"/>`; });
+  if (!P.reduced) paths.forEach((d, i) => { s += `<path class="flow" d="${d}"><animate attributeName="stroke-dashoffset" from="534" to="0" dur="${3 + i * .4}s" repeatCount="indefinite"/></path>`; });
+  [[760, 242], [520, 80], [420, 80], [200, 200], [200, 280], [200, 360]].forEach(([x, y]) => { s += `<circle class="via" cx="${x}" cy="${y}" r="8"/><circle class="viahole" cx="${x}" cy="${y}" r="3.5"/>`; });
+
+  // camera module footprint with the photo
+  s += `<rect class="silk" x="62" y="140" width="140" height="250" rx="6"/>
+    <clipPath id="cam"><rect x="72" y="150" width="120" height="155" rx="4"/></clipPath>
+    <image href="../../assets/sufyan.jpg" x="72" y="150" width="120" height="155" preserveAspectRatio="xMidYMin slice" clip-path="url(#cam)"/>
+    <text class="silktxt" x="72" y="328" font-size="15">CAM1</text>`;
+  for (let i = 0; i < 6; i++) s += `<rect class="pad" x="${76 + i * 19}" y="352" width="10" height="26" rx="2"/>`;
+
+  // main IC
+  s += `<rect class="silk" x="${ic.x - 14}" y="${ic.y - 14}" width="${ic.w + 28}" height="${ic.h + 28}" rx="4"/>`;
+  for (let i = 0; i < 9; i++) {
+    const px = ic.x + 18 + i * ((ic.w - 36) / 8), py = ic.y + 18 + i * ((ic.h - 36) / 8);
+    s += `<rect class="pad" x="${px - 4}" y="${ic.y - 10}" width="8" height="14" rx="1"/><rect class="pad" x="${px - 4}" y="${ic.y + ic.h - 4}" width="8" height="14" rx="1"/>`;
+    s += `<rect class="pad" x="${ic.x - 10}" y="${py - 4}" width="14" height="8" rx="1"/><rect class="pad" x="${ic.x + ic.w - 4}" y="${py - 4}" width="14" height="8" rx="1"/>`;
+  }
+  s += `<rect class="ic" x="${ic.x}" y="${ic.y}" width="${ic.w}" height="${ic.h}" rx="6"/>
+    <circle cx="${ic.x + 22}" cy="${ic.y + 22}" r="7" fill="#3A2A4F"/>
+    <text class="silktxt" x="${ic.x + ic.w / 2}" y="${ic.y + 92}" font-size="30" text-anchor="middle">Sufyan</text>
+    <text class="silktxt" x="${ic.x + ic.w / 2}" y="${ic.y + 124}" font-size="30" text-anchor="middle">Raza</text>
+    <text class="silktxt" x="${ic.x + ic.w / 2}" y="${ic.y + 160}" font-size="14" text-anchor="middle" style="opacity:.75">EMBEDDED SW DEV</text>
+    <text class="silktxt" x="${ic.x - 12}" y="${ic.y - 24}" font-size="16">U1</text>`;
+
+  // small passives
+  [[430, 420], [470, 420], [260, 440], [300, 440]].forEach(([x, y], i) => {
+    s += `<rect class="pad" x="${x}" y="${y}" width="10" height="14" rx="1.5"/><rect class="pad" x="${x + 18}" y="${y}" width="10" height="14" rx="1.5"/><text class="silktxt" x="${x - 2}" y="${y + 32}" font-size="12">C${i + 1}</text>`;
+  });
+
+  // connectors = navigation
+  nav.forEach((k, i) => {
+    const [x, y] = conns[i];
+    const vertical = i < 4;
+    s += `<a href="#${k}" aria-label="${T(C.ui.nav[k])}">`;
+    if (vertical) {
+      s += `<rect class="silk" x="${x - 30}" y="${y - 24}" width="72" height="48" rx="4"/>`;
+      for (let p = 0; p < 2; p++) for (let q = 0; q < 2; q++) s += `<circle class="pad conn" cx="${x - 12 + p * 30}" cy="${y - 10 + q * 20}" r="7"/>`;
+      s += `<text class="silktxt" x="${x - 30}" y="${y - 34}" font-size="15">${L.refs[k]}</text>
+        <text class="silktxt" x="${x + 6}" y="${y + 46}" font-size="17" text-anchor="middle">${T(C.ui.nav[k])}</text>`;
+    } else {
+      s += `<rect class="silk" x="${x - 52}" y="${y - 40}" width="104" height="40" rx="4"/>`;
+      for (let p = 0; p < 4; p++) s += `<rect class="pad conn" x="${x - 42 + p * 22}" y="${y - 30}" width="16" height="20" rx="2"/>`;
+      s += `<text class="silktxt" x="${x - 52}" y="${y - 48}" font-size="15">${L.refs[k]}</text>
+        <text class="silktxt" x="${x}" y="${y + 22}" font-size="17" text-anchor="middle">${T(C.ui.nav[k])}</text>`;
+    }
+    s += `</a>`;
+  });
+  s += `<text class="silktxt" x="80" y="514" font-size="14" style="opacity:.8">MSR-PORTFOLIO · ${T(L.boardLabel)}</text>`;
+  return s + `</svg>`;
+}
+
+window.render = function () {
+  const { C, T, esc } = P;
+  const h2 = (k) => `<h2><span class="ref">${L.refs[k]}</span>${T(C.ui.nav[k])}</h2>`;
+  const projs = C.featured.map((p, i) => `<article class="proj court">
+      <span class="refd">U${i + 2}</span>
+      <h3>${T(p.title)}</h3><span class="plat">${T(p.platform)}</span>
+      <p style="margin:0">${T(p.summary)}</p><span class="tags">${p.tags.map(esc).join(" · ")}</span>
+      <details><summary>${T(L.details)}</summary><ul>${p.details.map((d) => `<li>${T(d)}</li>`).join("")}</ul>
+      ${p.video ? `<div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${p.video}" title="${T(C.ui.watchVideo)}" allowfullscreen></iframe></div>` : ""}</details>
+    </article>`).join("");
+
+  document.getElementById("root").innerHTML = `
+    <div class="wrap">
+      <div class="board">${board()}</div>
+      <div class="hero-text">
+        <div><h1 style="font:700 clamp(2rem,5vw,3.4rem)/1.05 var(--head);margin:0 0 6px">${esc(C.meta.name)}</h1>
+          <p style="font:600 1.2rem var(--head);color:var(--gold);margin:0 0 12px">${T(C.ui.role)}</p>
+          <p>${T(C.hero.intro)}</p>
+          <nav class="mnav" aria-label="Sections">${Object.keys(L.refs).map((k) => `<a href="#${k}">${L.refs[k]} ${T(C.ui.nav[k])}</a>`).join("")}</nav></div>
+        <div class="actions"><a class="btn solid" href="mailto:${C.meta.email}">${T(C.ui.emailMe)}</a><a class="btn" href="${C.meta.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+
+      <section id="about">${h2("about")}
+        <div class="about"><div>${C.about.map((p) => `<p>${T(p)}</p>`).join("")}</div>
+        <figure><img src="../../assets/sufyan.jpg" alt="Portrait of Muhammad Sufyan Raza" width="480" height="617"><figcaption>${T(L.cam)}</figcaption></figure></div>
+      </section>
+
+      <section id="experience">${h2("experience")}
+        <div class="tl">${C.experience.map((j) => `<div class="job"><div class="d">${T(j.dates)}</div><h3>${T(j.role)}</h3><div class="co">${esc(j.company)}, ${esc(j.place)}</div>
+          ${j.context ? `<p style="margin:8px 0 0;max-width:72ch">${T(j.context)}</p>` : ""}
+          <ul>${j.points.map((p) => `<li>${T(p)}</li>`).join("")}</ul></div>`).join("")}</div>
+      </section>
+
+      <section id="projects">${h2("projects")}
+        <div class="grid">${projs}</div>
+        <p style="margin:44px 0 0;color:var(--dim)">${T(L.earlier)}</p>
+        <ul class="builds" style="margin-top:14px">${C.builds.map((b) => `<li><a href="${b.url}" target="_blank" rel="noopener">${T(b.title)}</a><p>${T(b.text)}</p></li>`).join("")}</ul>
+      </section>
+
+      <section id="skills">${h2("skills")}
+        <table class="bom"><thead><tr><th>${T(L.bom.ref)}</th><th>${T(L.bom.grp)}</th><th>${T(L.bom.val)}</th></tr></thead>
+        <tbody>${C.skills.map((s, i) => `<tr><td class="r">R${i + 1}</td><td class="g">${T(s.group)}</td><td>${T(s.items)}</td></tr>`).join("")}</tbody></table>
+      </section>
+
+      <section id="education">${h2("education")}
+        <div class="edu">${C.education.map((e) => `<div class="court"><h3>${T(e.degree)}</h3><p>${T(e.school)}</p><p>${T(e.dates)}</p></div>`).join("")}</div>
+        <div class="cols">
+          <div><h3>${T(C.ui.certifications)}</h3><ul>${C.certifications.map((c) => `<li>${T(c)}</li>`).join("")}</ul></div>
+          <div><h3>${T(C.ui.languages)}</h3><ul>${C.languages.map((l) => `<li>${T(l.name)}: ${T(l.level)}</li>`).join("")}</ul>
+          <h3>${T(C.ui.activities)}</h3><ul>${C.activities.map((a) => `<li>${T(a)}</li>`).join("")}</ul></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">${h2("contact")}
+        <p style="max-width:58ch;font-size:1.15rem;margin:0 0 14px">${T(C.contact.text)}</p>
+        <a class="mail" href="mailto:${C.meta.email}">${esc(C.meta.email)}</a>
+        <p style="margin-top:18px"><a href="${C.meta.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="${C.meta.links.hackaday}" target="_blank" rel="noopener">Hackaday</a> &nbsp;·&nbsp; <a href="${C.meta.links.youtube}" target="_blank" rel="noopener">YouTube</a> &nbsp;·&nbsp; <span style="color:var(--dim)">${T(C.meta.location)}</span></p>
+      </section>
+    </div>
+    <footer><div class="wrap">© 2026 Muhammad Sufyan Raza</div></footer>`;
+};
+</script>
+</body>
+</html>

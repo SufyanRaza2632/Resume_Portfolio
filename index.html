@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Sufyan Raza, Embedded Software Developer</title>
+  <meta name="description" content="Embedded software developer in Ingolstadt: C/C++ firmware for STM32, Infineon AURIX and TI C2000, CAN/J1939/UDS diagnostics, RTOS and CAPL-based testing.">
+  <meta property="og:title" content="Muhammad Sufyan Raza, Embedded Software Developer">
+  <meta property="og:description" content="C/C++ firmware for automotive, agricultural and industrial microcontrollers.">
+  <meta property="og:image" content="assets/sufyan.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316202A'/%3E%3Cpath d='M5 21h5v-10h6v10h6v-10h5' fill='none' stroke='%2337B3AE' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">M. Sufyan Raza</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#about" data-ui="nav.about">About</a>
+        <a href="#experience" data-ui="nav.experience">Experience</a>
+        <a href="#projects" data-ui="nav.projects">Projects</a>
+        <a href="#skills" data-ui="nav.skills">Skills</a>
+        <a href="#education" data-ui="nav.education">Education</a>
+        <a href="#contact" data-ui="nav.contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1 class="name">Muhammad Sufyan Raza</h1>
+          <p class="role" data-ui="role">Embedded Software Developer</p>
+          <p class="intro" id="hero-intro"></p>
+          <div class="actions">
+            <a class="btn btn-primary" id="email-btn" href="#" data-ui="emailMe">Email me</a>
+            <a class="btn" id="linkedin-btn" href="#" target="_blank" rel="noopener" data-ui="linkedin">LinkedIn</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="assets/sufyan.jpg" width="480" height="617" alt="Portrait of Muhammad Sufyan Raza">
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <figure class="analyzer" aria-labelledby="trace-caption">
+          <div class="analyzer-screen" id="analyzer"></div>
+          <figcaption id="trace-caption" data-ui="traceCaption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap section-grid">
+        <h2 data-ui="nav.about">About</h2>
+        <div class="prose" id="about-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap section-grid">
+        <h2 data-ui="nav.experience">Experience</h2>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap section-grid">
+        <h2 data-ui="nav.projects">Projects</h2>
+        <div>
+          <h3 class="sub" data-ui="featured">Selected work</h3>
+          <div class="featured" id="featured"></div>
+          <h3 class="sub" data-ui="moreBuilds">Earlier builds</h3>
+          <p class="note" data-ui="moreBuildsNote"></p>
+          <ul class="builds" id="builds"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap section-grid">
+        <h2 data-ui="nav.skills">Skills</h2>
+        <dl class="skills" id="skills-list"></dl>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="wrap section-grid">
+        <h2 data-ui="nav.education">Education</h2>
+        <div>
+          <div id="education-list"></div>
+          <div class="extras">
+            <div>
+              <h3 class="sub" data-ui="certifications">Certifications</h3>
+              <ul class="plain" id="cert-list"></ul>
+            </div>
+            <div>
+              <h3 class="sub" data-ui="languages">Languages</h3>
+              <ul class="plain" id="lang-list"></ul>
+              <h3 class="sub" data-ui="activities">Achievements</h3>
+              <ul class="plain" id="activity-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap section-grid">
+        <h2 data-ui="nav.contact">Contact</h2>
+        <div>
+          <p class="contact-text" id="contact-text"></p>
+          <a class="contact-email" id="contact-email" href="#"></a>
+          <ul class="contact-links" id="contact-links"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Muhammad Sufyan Raza</span>
+      <span data-ui="footer"></span>
+    </div>
+  </footer>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-inner">
+      <button type="button" class="detail-close" id="detail-close" data-ui="close">Close</button>
+      <div id="detail-body"></div>
+    </div>
+  </dialog>
+
+  <noscript><p class="wrap">This page needs JavaScript to show its content.</p></noscript>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
